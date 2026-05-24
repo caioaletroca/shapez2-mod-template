@@ -1,0 +1,109 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <Nullable>disable</Nullable>
+        <LangVersion>9</LangVersion>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <Version>0.1.0</Version>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="src\**\*.cs" />
+    </ItemGroup>
+
+    <!-- Output path: local dev writes to game mods folder, CI writes to bin/Release -->
+    <PropertyGroup Condition="'$(CI)' != 'true'">
+        <OutputPath>$(SPZ2_PERSISTENT)\mods\ModTemplate</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(CI)' == 'true'">
+        <OutputPath>bin/Release/</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <!-- Resolve game library paths: prefer local game install, fall back to lib/ stubs -->
+    <PropertyGroup>
+        <GameLibPath Condition="Exists('$(SPZ2_PATH)')">$(SPZ2_PATH)</GameLibPath>
+        <GameLibPath Condition="!Exists('$(SPZ2_PATH)')">lib</GameLibPath>
+        <ShifterPath Condition="Exists('$(SPZ2_SHIFTER)')">$(SPZ2_SHIFTER)</ShifterPath>
+        <ShifterPath Condition="!Exists('$(SPZ2_SHIFTER)')">lib\ShapezShifter.dll</ShifterPath>
+    </PropertyGroup>
+
+    <!-- Game assemblies -->
+    <ItemGroup>
+        <Reference Include="ShapezShifter">
+            <HintPath>$(ShifterPath)</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="SPZGameAssembly">
+            <HintPath>$(GameLibPath)\SPZGameAssembly.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Content">
+            <HintPath>$(GameLibPath)\Game.Content.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Content.Features">
+            <HintPath>$(GameLibPath)\Game.Content.Features.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Core">
+            <HintPath>$(GameLibPath)\Game.Core.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Core.Simulation">
+            <HintPath>$(GameLibPath)\Game.Core.Simulation.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Core.Modding">
+            <HintPath>$(GameLibPath)\Game.Core.Modding.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Core.Coordinates">
+            <HintPath>$(GameLibPath)\Game.Core.Coordinates.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Game.Core.Map.Simulation">
+            <HintPath>$(GameLibPath)\Game.Core.Map.Simulation.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Core">
+            <HintPath>$(GameLibPath)\Core.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(GameLibPath)\UnityEngine.CoreModule.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Unity.Collections">
+            <HintPath>$(GameLibPath)\Unity.Collections.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!-- Publicizer: make internal members accessible -->
+    <PropertyGroup>
+        <PublicizeAll>true</PublicizeAll>
+        <PublicizerClearCacheOnClean>true</PublicizerClearCacheOnClean>
+        <PublicizerLogFilePath>logs/krafs</PublicizerLogFilePath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MonoMod.RuntimeDetour" Version="25.3.0">
+            <Private>False</Private>
+        </PackageReference>
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+
+        <None Update="manifest.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="translations.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>

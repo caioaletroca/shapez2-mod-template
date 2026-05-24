@@ -1,0 +1,21 @@
+{
+  "Version": "0.1.0",
+  "Title": "My Mod",
+  "Description": "A Shapez 2 mod",
+  "Author": "Your Name",
+  "SavedModVersionCompabilityRangeWithSelf": "<0.2.0",
+  "GameVersionSupportRange": "*",
+  "AffectsSaveGames": false,
+  "DisablesAchievements": true,
+  "Conflicts": [],
+  "Assemblies": [
+    "ModTemplate.dll"
+  ],
+  "Dependencies": [
+    {
+      "ModId": "steam:3542611357",
+      "ModTitle": "Shapez Shifter",
+      "Version": "1.0.*"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.github/         export-ignore
+scripts/         export-ignore
+lib/             export-ignore
+decompiled/      export-ignore
+logs/            export-ignore
+.gitignore       export-ignore
+.gitattributes   export-ignore
+*.csproj         export-ignore
+obj/             export-ignore
+bin/             export-ignore
+README.md        export-ignore
