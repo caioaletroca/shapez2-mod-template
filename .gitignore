@@ -21,3 +21,6 @@ decompiled/
 
 # NuGet
 *.nupkg
+
+# Steam
+Steam/workshop.vdf
